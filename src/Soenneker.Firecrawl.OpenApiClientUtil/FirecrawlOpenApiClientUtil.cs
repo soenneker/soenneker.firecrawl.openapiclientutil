@@ -20,9 +20,10 @@ public sealed class FirecrawlOpenApiClientUtil : IFirecrawlOpenApiClientUtil
 
     public FirecrawlOpenApiClientUtil(IFirecrawlOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<FirecrawlOpenApiClient>(async token =>
+        _client = new AsyncSingleton<FirecrawlOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IFirecrawlOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
