@@ -16,6 +16,7 @@ namespace Soenneker.Firecrawl.OpenApiClientUtil;
 /// <inheritdoc cref="IFirecrawlOpenApiClientUtil" />
 public sealed class FirecrawlOpenApiClientUtil : IFirecrawlOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<FirecrawlOpenApiClient> _client;
 
     public FirecrawlOpenApiClientUtil(IFirecrawlOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class FirecrawlOpenApiClientUtil : IFirecrawlOpenApiClientUtil
             var clientProvider = (IFirecrawlOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new FirecrawlOpenApiClient(requestAdapter);
         });
