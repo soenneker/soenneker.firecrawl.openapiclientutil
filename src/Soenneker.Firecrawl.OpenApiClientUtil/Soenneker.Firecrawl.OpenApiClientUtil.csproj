@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Firecrawl.HttpClients" Version="11.0.229" />
+        <PackageReference Include="Soenneker.Firecrawl.HttpClients" Version="11.0.232" />
         <PackageReference Include="Soenneker.Firecrawl.OpenApiClient" Version="11.0.135" />
     </ItemGroup>
 </Project>
